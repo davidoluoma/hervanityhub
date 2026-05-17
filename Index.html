@@ -1,0 +1,543 @@
+import { useState } from “react”;
+
+const overlays = [
+{
+week: “WEEK 1 — Pure Vibe. No marketing.”,
+videos: [
+{
+num: 1,
+theme: “Morning Energy”,
+hook: “your morning routine is either building you or breaking you 🤍”,
+middle: “here’s what a soft life morning actually looks like”,
+cta: “save this for tomorrow morning”,
+audio: “Aesthetic lo-fi or trending slow audio”,
+clip: “Pexels: search ‘morning routine aesthetic’ or ‘coffee aesthetic’”,
+},
+{
+num: 2,
+theme: “Skin Glow”,
+hook: “no filter. just skin that’s been taken care of ✨”,
+middle: “the 3 things that actually changed my skin”,
+cta: “which one are you missing?”,
+audio: “Soft trending audio — check TikTok Creative Center”,
+clip: “Pexels: search ‘skincare routine’ or ‘glowing skin’”,
+},
+{
+num: 3,
+theme: “Men’s Presence”,
+hook: “the men who smell like this never go unnoticed 🖤”,
+middle: “quiet luxury is a fragrance first”,
+cta: “what do you actually smell like?”,
+audio: “Dark, moody trending audio”,
+clip: “Pexels: search ‘men perfume’ or ‘cologne aesthetic’”,
+},
+{
+num: 4,
+theme: “Soft Life Aesthetic”,
+hook: “this is what unbothered looks like 🤍”,
+middle: “soft life isn’t a budget. it’s a decision.”,
+cta: “follow for daily softlife inspo”,
+audio: “Trending slow aesthetic audio”,
+clip: “Pexels: search ‘luxury lifestyle’ or ‘aesthetic room’”,
+},
+{
+num: 5,
+theme: “Women’s Confidence”,
+hook: “she walked in and the room changed 👁️”,
+middle: “confidence has a formula. here it is.”,
+cta: “save this and apply one thing today”,
+audio: “Empowerment trending sound”,
+clip: “Pexels: search ‘confident woman walking’ or ‘fashion aesthetic’”,
+},
+],
+},
+{
+week: “WEEK 2 — Deeper Connection. Still no marketing.”,
+videos: [
+{
+num: 6,
+theme: “Hair Identity”,
+hook: “your hair is saying something before you open your mouth 💬”,
+middle: “here’s what it should be saying”,
+cta: “what does your hair say about you?”,
+audio: “Viral trending audio of the week”,
+clip: “Pexels: search ‘hair aesthetic’ or ‘wig styling’”,
+},
+{
+num: 7,
+theme: “Men’s Grooming”,
+hook: “the well-groomed man is never overlooked 🖤”,
+middle: “5 things that separate him from the rest”,
+cta: “which one do you already do?”,
+audio: “Masculine moody trending audio”,
+clip: “Pexels: search ‘men grooming’ or ‘barber aesthetic’”,
+},
+{
+num: 8,
+theme: “Affordable Luxury”,
+hook: “looking expensive doesn’t cost what you think 💅”,
+middle: “the items doing all the heavy lifting”,
+cta: “save before you forget”,
+audio: “Luxury aesthetic audio”,
+clip: “Pexels: search ‘luxury fashion’ or ‘aesthetic accessories’”,
+},
+{
+num: 9,
+theme: “Fragrance Culture”,
+hook: “scent is the only sense tied directly to memory 🌸”,
+middle: “choose yours like it matters. because it does.”,
+cta: “what’s your signature scent?”,
+audio: “Soft cinematic trending audio”,
+clip: “Pexels: search ‘perfume bottle’ or ‘fragrance aesthetic’”,
+},
+{
+num: 10,
+theme: “Glow Up Identity”,
+hook: “the glow up was never about the looks 🔥”,
+middle: “it’s about who you decided to become”,
+cta: “follow @hervanityhub for the full journey”,
+audio: “Motivational trending audio”,
+clip: “Pexels: search ‘transformation aesthetic’ or ‘confidence woman’”,
+},
+],
+},
+];
+
+const products = [
+{
+category: “🌸 Fragrance”,
+tag: “Highest demand in Europe”,
+why: “Perfume is the #1 impulse buy in UK, France, and Germany. Massive TikTok search volume year-round.”,
+items: [“Dupe fragrances (search ‘perfume dupe TikTok’ for what’s viral)”, “Niche perfumes under €50”, “Body mists and layering sets”, “Car fresheners (fast-growing trend)”],
+research: “TikTok → search ‘perfume’ → filter by ‘This week’ → note what’s going viral”,
+},
+{
+category: “✨ Skincare”,
+tag: “Evergreen demand”,
+why: “Consistent year-round sales. European women are ingredient-conscious and research before buying.”,
+items: [“Vitamin C serums”, “SPF moisturisers (huge in summer months)”, “Retinol products”, “Korean skincare (K-beauty still strong across Europe)”],
+research: “Google Trends → search ‘best serum 2026’ → set location to United Kingdom”,
+},
+{
+category: “💇 Hair”,
+tag: “High ticket, high commission”,
+why: “Wigs, extensions, and hair tools drive some of the highest affiliate commissions in beauty.”,
+items: [“Glueless wigs”, “Hair growth oils (castor oil trend ongoing)”, “Silk bonnets and pillowcases”, “Heatless curling tools”],
+research: “Amazon UK → Beauty → Hair → sort by Best Sellers”,
+},
+{
+category: “🖤 Men’s Grooming”,
+tag: “Underserved niche”,
+why: “3x less competition than women’s content but equal engagement. Blue ocean opportunity.”,
+items: [“Beard oils and balms”, “Men’s moisturisers”, “Cologne alternatives and body sprays”, “Complete grooming kits”],
+research: “TikTok → search ‘men grooming routine’ → note which products appear most often”,
+},
+];
+
+const affiliates = [
+{
+name: “Amazon Associates”,
+url: “associates.amazon.com”,
+commission: “1–10% per sale”,
+payout: “$10 minimum”,
+rating: “★★★★★ Start here”,
+why: “Widest product range. European audiences trust Amazon completely. Easiest approval.”,
+how: “Sign up free → search any product → get your link → add to Linktree in bio”,
+},
+{
+name: “ASOS Affiliate (via Awin)”,
+url: “awin.com — search ASOS”,
+commission: “5–7% per sale”,
+payout: “£20 minimum”,
+rating: “★★★★★ Best for fashion”,
+why: “ASOS is dominant across UK and Europe. Perfect match for your fashion and beauty content.”,
+how: “Join Awin free → apply to ASOS program → approved in 2–5 days”,
+},
+{
+name: “Sephora (via Rakuten)”,
+url: “rakutenadvertising.com”,
+commission: “5% per sale”,
+payout: “$50 minimum”,
+rating: “★★★★ Best for skincare”,
+why: “Premium beauty brand. High average order value. European audience converts very well.”,
+how: “Join Rakuten free → apply to Sephora program”,
+},
+{
+name: “Jumia Affiliate”,
+url: “affiliate.jumia.com.ng”,
+commission: “3–11% per sale”,
+payout: “₦5,000 minimum”,
+rating: “★★★ Pays in Naira”,
+why: “Easy approval. Good for any Nigerian audience that finds your page.”,
+how: “Register free → get links → promote products”,
+},
+{
+name: “Linktree”,
+url: “linktr.ee”,
+commission: “Free tool”,
+payout: “N/A”,
+rating: “✅ Essential”,
+why: “Put ALL your affiliate links in one place. One bio link drives everything.”,
+how: “Sign up free → add all links → paste Linktree URL into TikTok bio”,
+},
+];
+
+const contentSources = [
+{
+name: “Pexels.com”,
+badge: “Free HD Video”,
+best: “Lifestyle, beauty, fashion, skincare routines”,
+how: “Go to pexels.com → click Videos → search your topic → download free”,
+tip: “Search: ‘skincare aesthetic’, ‘perfume bottle’, ‘morning routine’, ‘luxury lifestyle’”,
+},
+{
+name: “Pixabay.com”,
+badge: “Free HD Video”,
+best: “Abstract backgrounds, atmospheric clips, artistic shots”,
+how: “Same process as Pexels. Better for intro/outro slides and background clips.”,
+tip: “Good for filling gaps between main clips — adds cinematic texture”,
+},
+{
+name: “CapCut App”,
+badge: “Free Editor”,
+best: “Everything — editing, text overlays, transitions, auto-templates”,
+how: “Download CapCut → go to Templates tab → search your niche → swap in your clips → export”,
+tip: “Use CapCut templates first. They’re already formatted for TikTok and trend-optimised.”,
+},
+{
+name: “TikTok Creative Center”,
+badge: “Trending Audio”,
+best: “Finding what audio is trending in UK/Europe right now”,
+how: “Go to ads.tiktok.com/creative-center → Sounds → filter by UK → use top results”,
+tip: “Always use audio trending in your TARGET region, not Nigeria.”,
+},
+{
+name: “Pinterest”,
+badge: “Visual Research”,
+best: “Finding the aesthetic direction before you build each video”,
+how: “Search your topic → save images → use as reference when building in CapCut”,
+tip: “Search ‘soft life aesthetic 2026’ or ‘quiet luxury TikTok’ to see current trends”,
+},
+];
+
+const aiPrompts = [
+{
+tool: “Claude (this app)”,
+badge: “FREE”,
+bestFor: “Strategy, hooks, captions, research, content ideas”,
+prompts: [
+{
+use: “Generate TikTok hooks”,
+prompt: `Write 10 TikTok text overlay hooks for a faceless lifestyle account called @hervanityhub. The niche is fragrance and soft life aesthetics targeting European women aged 18-35. Each hook should be under 10 words, create curiosity, and not feel like an ad. Format: numbered list only.`,
+},
+{
+use: “Find trending products”,
+prompt: `What are the top 5 trending beauty and lifestyle products in the UK and Europe right now in 2026? For each one: product name, why it's trending, average price, and which affiliate program I can use to promote it.`,
+},
+{
+use: “Write TikTok captions”,
+prompt: `Write 5 TikTok captions for a soft life lifestyle account. Each caption: 1-2 sentences max, 3-5 hashtags for European reach, ends with a question to drive comments. Niche: beauty, fragrance, confidence.`,
+},
+],
+},
+{
+tool: “CapCut AI (built-in)”,
+badge: “FREE”,
+bestFor: “Auto-generating videos from text, automatic captions”,
+prompts: [
+{
+use: “Script to Video”,
+prompt: `In CapCut → tap 'Script to Video' → paste your hook and 3 bullet points → let it build the video automatically → edit clips to match your aesthetic`,
+},
+{
+use: “Auto Captions”,
+prompt: `In CapCut → tap 'Auto Captions' → it reads your audio and adds styled text automatically → change the font style to match your brand`,
+},
+],
+},
+{
+tool: “ChatGPT Free”,
+badge: “FREE”,
+bestFor: “Hashtag research, 30-day calendars, competitor analysis”,
+prompts: [
+{
+use: “Best hashtags for Europe”,
+prompt: `Give me 20 TikTok hashtags for a soft life beauty and lifestyle account targeting the UK, France, and Germany. Mix: high volume (1M+), medium (100k-1M), niche (under 100k). Format as a list I can copy directly.`,
+},
+{
+use: “30-day content calendar”,
+prompt: `Create a 30-day TikTok content calendar for a faceless lifestyle account in the beauty and fragrance niche targeting Europe. Week 1-2: organic content, no marketing. Week 3-4: soft product recommendations. Give me one topic per day.`,
+},
+],
+},
+];
+
+const tabs = [
+{ id: “overlays”, label: “📝 Text Overlays” },
+{ id: “products”, label: “🛍️ Products” },
+{ id: “affiliate”, label: “💸 Affiliate” },
+{ id: “content”, label: “🎬 Content” },
+{ id: “ai”, label: “🤖 AI Prompts” },
+];
+
+const Label = ({ children }) => (
+
+  <div style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#a09080", marginBottom: 6, marginTop: 16 }}>
+    {children}
+  </div>
+);
+
+const Tag = ({ children, color = “#f0ebe4” }) => (
+<span style={{ background: color, color: “#6a5a48”, fontSize: 11, padding: “3px 10px”, borderRadius: 20 }}>
+{children}
+</span>
+);
+
+const Tip = ({ children }) => (
+
+  <div style={{ background: "#fffbf0", border: "1px solid #ede0c0", borderRadius: 8, padding: "10px 14px", fontSize: 13, color: "#7a5a20", lineHeight: 1.5, marginTop: 12 }}>
+    💡 {children}
+  </div>
+);
+
+export default function App() {
+const [active, setActive] = useState(“overlays”);
+const [openItems, setOpenItems] = useState({});
+const [copied, setCopied] = useState(null);
+
+const toggle = (id) => setOpenItems(prev => ({ …prev, [id]: !prev[id] }));
+const isOpen = (id) => !!openItems[id];
+
+const copy = (text, id) => {
+navigator.clipboard.writeText(text);
+setCopied(id);
+setTimeout(() => setCopied(null), 2000);
+};
+
+const Card = ({ id, header, children }) => (
+<div style={{ background: “#fff”, border: “1px solid #e8e2da”, borderRadius: 12, marginBottom: 10, overflow: “hidden” }}>
+<div onClick={() => toggle(id)} style={{ padding: “14px 16px”, cursor: “pointer”, display: “flex”, justifyContent: “space-between”, alignItems: “center” }}>
+{header}
+<span style={{ color: “#c9a96e”, fontSize: 14, flexShrink: 0, marginLeft: 10 }}>{isOpen(id) ? “▲” : “▼”}</span>
+</div>
+{isOpen(id) && (
+<div style={{ padding: “0 16px 18px”, borderTop: “1px solid #f0ebe4” }}>
+{children}
+</div>
+)}
+</div>
+);
+
+const QuoteBox = ({ children }) => (
+<div style={{ background: “#fffdf9”, border: “1px solid #e8e2da”, borderLeft: “3px solid #c9a96e”, borderRadius: “0 8px 8px 0”, padding: “12px 14px”, fontSize: 15, color: “#1a1208”, fontStyle: “italic”, lineHeight: 1.6 }}>
+“{children}”
+</div>
+);
+
+const InfoBox = ({ children }) => (
+<div style={{ background: “#f7f3ee”, borderRadius: 8, padding: “10px 14px”, fontSize: 14, color: “#3a2a18”, lineHeight: 1.6 }}>
+{children}
+</div>
+);
+
+return (
+<div style={{ minHeight: “100vh”, background: “#f7f3ee”, fontFamily: “‘Georgia’, serif”, paddingBottom: 80 }}>
+
+```
+  {/* Header */}
+  <div style={{ background: "#1a1208", padding: "28px 20px 20px", textAlign: "center" }}>
+    <div style={{ fontSize: 11, letterSpacing: 4, color: "#c9a96e", marginBottom: 6, textTransform: "uppercase" }}>
+      @hervanityhub
+    </div>
+    <h1 style={{ fontSize: 22, color: "#f5ede0", margin: "0 0 4px", fontWeight: "normal" }}>
+      TikTok Growth Playbook
+    </h1>
+    <p style={{ fontSize: 12, color: "#7a6a58", margin: 0, fontStyle: "italic" }}>
+      30 days · Faceless · Voiceless · European audience
+    </p>
+  </div>
+
+  {/* Tabs */}
+  <div style={{ display: "flex", overflowX: "auto", background: "#fff", borderBottom: "1px solid #e8e2da", position: "sticky", top: 0, zIndex: 10, padding: "0 8px" }}>
+    {tabs.map(t => (
+      <button key={t.id} onClick={() => setActive(t.id)} style={{
+        background: "none", border: "none",
+        borderBottom: active === t.id ? "2px solid #c9a96e" : "2px solid transparent",
+        color: active === t.id ? "#1a1208" : "#a09080",
+        padding: "14px 10px", fontSize: 12, cursor: "pointer",
+        whiteSpace: "nowrap", fontFamily: "inherit",
+        fontWeight: active === t.id ? "bold" : "normal",
+      }}>
+        {t.label}
+      </button>
+    ))}
+  </div>
+
+  <div style={{ padding: "20px 16px", maxWidth: 560, margin: "0 auto" }}>
+
+    {/* TEXT OVERLAYS */}
+    {active === "overlays" && (
+      <div>
+        <p style={{ fontSize: 13, color: "#8a7a68", fontStyle: "italic", marginBottom: 20, lineHeight: 1.7 }}>
+          First 2 weeks: pure organic content. No affiliate links. No selling. Just vibes that make people follow.
+        </p>
+        {overlays.map((week, wi) => (
+          <div key={wi} style={{ marginBottom: 28 }}>
+            <div style={{ fontSize: 11, letterSpacing: 2, color: "#c9a96e", textTransform: "uppercase", marginBottom: 12, paddingLeft: 2 }}>
+              {week.week}
+            </div>
+            {week.videos.map((v, vi) => (
+              <Card key={vi} id={`v-${wi}-${vi}`} header={
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <span style={{ background: "#f0ebe4", color: "#c9a96e", fontSize: 11, fontWeight: "bold", padding: "3px 8px", borderRadius: 20 }}>#{v.num}</span>
+                  <span style={{ fontSize: 15, color: "#1a1208" }}>{v.theme}</span>
+                </div>
+              }>
+                <Label>Hook — First Frame</Label>
+                <QuoteBox>{v.hook}</QuoteBox>
+
+                <Label>Middle Text</Label>
+                <InfoBox>"{v.middle}"</InfoBox>
+
+                <Label>End CTA</Label>
+                <InfoBox>"{v.cta}"</InfoBox>
+
+                <Label>Audio to Use</Label>
+                <div style={{ fontSize: 14, color: "#5a4a38", lineHeight: 1.5 }}>{v.audio}</div>
+
+                <Label>Where to Get Clip</Label>
+                <div style={{ fontSize: 14, color: "#5a4a38", lineHeight: 1.5 }}>{v.clip}</div>
+              </Card>
+            ))}
+          </div>
+        ))}
+      </div>
+    )}
+
+    {/* PRODUCTS */}
+    {active === "products" && (
+      <div>
+        <p style={{ fontSize: 13, color: "#8a7a68", fontStyle: "italic", marginBottom: 20, lineHeight: 1.7 }}>
+          Research these weekly. Trends shift fast. Always verify demand before promoting.
+        </p>
+        {products.map((p, i) => (
+          <Card key={i} id={`p-${i}`} header={
+            <div>
+              <div style={{ fontSize: 15, color: "#1a1208", marginBottom: 6 }}>{p.category}</div>
+              <Tag>{p.tag}</Tag>
+            </div>
+          }>
+            <p style={{ fontSize: 13, color: "#7a6a58", fontStyle: "italic", lineHeight: 1.7, marginTop: 14 }}>{p.why}</p>
+            <Label>Products to Promote</Label>
+            {p.items.map((item, ii) => (
+              <div key={ii} style={{ padding: "10px 14px", background: "#f7f3ee", borderLeft: "3px solid #b07d8a", borderRadius: "0 8px 8px 0", marginBottom: 8, fontSize: 14, color: "#2a1a10", lineHeight: 1.5 }}>
+                {item}
+              </div>
+            ))}
+            <Label>How to Research Demand This Week</Label>
+            <InfoBox>{p.research}</InfoBox>
+          </Card>
+        ))}
+      </div>
+    )}
+
+    {/* AFFILIATE */}
+    {active === "affiliate" && (
+      <div>
+        <p style={{ fontSize: 13, color: "#8a7a68", fontStyle: "italic", marginBottom: 20, lineHeight: 1.7 }}>
+          Register for all of these this week — before you start posting. Takes 10 minutes each. All free.
+        </p>
+        {affiliates.map((a, i) => (
+          <Card key={i} id={`a-${i}`} header={
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 15, color: "#1a1208", marginBottom: 6 }}>{a.name}</div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <Tag>{a.commission}</Tag>
+                <Tag color="#f0f5f2">{a.rating}</Tag>
+              </div>
+            </div>
+          }>
+            <p style={{ fontSize: 13, color: "#7a6a58", fontStyle: "italic", lineHeight: 1.7, marginTop: 14 }}>{a.why}</p>
+            <Label>How to Join</Label>
+            <InfoBox>{a.how}</InfoBox>
+            <Label>Website</Label>
+            <div style={{ background: "#1a1208", color: "#c9a96e", padding: "10px 14px", borderRadius: 8, fontSize: 14, fontFamily: "monospace" }}>
+              {a.url}
+            </div>
+            <div style={{ marginTop: 8, fontSize: 12, color: "#a09080" }}>Minimum payout: {a.payout}</div>
+          </Card>
+        ))}
+      </div>
+    )}
+
+    {/* CONTENT SOURCES */}
+    {active === "content" && (
+      <div>
+        <p style={{ fontSize: 13, color: "#8a7a68", fontStyle: "italic", marginBottom: 20, lineHeight: 1.7 }}>
+          100% free. No filming. No equipment. Just your phone and CapCut.
+        </p>
+        {contentSources.map((s, i) => (
+          <Card key={i} id={`c-${i}`} header={
+            <div>
+              <div style={{ fontSize: 15, color: "#1a1208", marginBottom: 6 }}>{s.name}</div>
+              <Tag color="#eef3f0">{s.badge}</Tag>
+            </div>
+          }>
+            <Label>Best For</Label>
+            <div style={{ fontSize: 14, color: "#3a2a18", lineHeight: 1.5 }}>{s.best}</div>
+            <Label>How to Use</Label>
+            <InfoBox>{s.how}</InfoBox>
+            <Tip>{s.tip}</Tip>
+          </Card>
+        ))}
+      </div>
+    )}
+
+    {/* AI PROMPTS */}
+    {active === "ai" && (
+      <div>
+        <p style={{ fontSize: 13, color: "#8a7a68", fontStyle: "italic", marginBottom: 20, lineHeight: 1.7 }}>
+          Copy these prompts exactly. They're written for your specific niche and situation.
+        </p>
+        {aiPrompts.map((tool, ti) => (
+          <Card key={ti} id={`ai-${ti}`} header={
+            <div>
+              <div style={{ fontSize: 15, color: "#1a1208", marginBottom: 6 }}>{tool.tool}</div>
+              <Tag color="#eef3f0">{tool.badge}</Tag>
+            </div>
+          }>
+            <Label>Best For</Label>
+            <div style={{ fontSize: 13, color: "#5a4a38", lineHeight: 1.5, marginBottom: 4 }}>{tool.bestFor}</div>
+            {tool.prompts.map((p, pi) => (
+              <div key={pi} style={{ background: "#f7f3ee", borderRadius: 10, marginTop: 14, overflow: "hidden", border: "1px solid #e8e2da" }}>
+                <div style={{ padding: "8px 14px", background: "#f0ebe4", fontSize: 11, color: "#7a5a38", letterSpacing: 1, textTransform: "uppercase", borderBottom: "1px solid #e8e2da" }}>
+                  {p.use}
+                </div>
+                <div style={{ padding: "14px", fontSize: 14, color: "#3a2a18", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
+                  {p.prompt}
+                </div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); copy(p.prompt, `${ti}-${pi}`); }}
+                  style={{
+                    width: "100%", background: copied === `${ti}-${pi}` ? "#eef3f0" : "#fff",
+                    border: "none", borderTop: "1px solid #e8e2da",
+                    color: copied === `${ti}-${pi}` ? "#4a8a60" : "#a09080",
+                    padding: "12px", fontSize: 12, cursor: "pointer",
+                    fontFamily: "inherit", letterSpacing: 1, textTransform: "uppercase",
+                  }}
+                >
+                  {copied === `${ti}-${pi}` ? "✓ Copied!" : "Copy Prompt"}
+                </button>
+              </div>
+            ))}
+          </Card>
+        ))}
+      </div>
+    )}
+
+  </div>
+</div>
+```
+
+);
+}
